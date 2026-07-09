@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: KikoServer
+
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/kiko}
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+
+kiko:
+  jwt:
+    access-token-secret: ${JWT_ACCESS_SECRET}
+    access-token-expiration-minutes: ${JWT_ACCESS_EXPIRATION_MINUTES:1440}
+    refresh-token-expiration-days: ${JWT_REFRESH_EXPIRATION_DAYS:30}

@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/kiko
+    username: postgres
+    password: your-local-postgres-password
+
+kiko:
+  jwt:
+    access-token-secret: replace-with-a-long-random-local-secret
+    access-token-expiration-minutes: 1440
+    refresh-token-expiration-days: 30
