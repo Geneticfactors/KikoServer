@@ -2,6 +2,7 @@ package com.xu.kiko.server.task;
 
 import com.xu.kiko.server.common.BusinessException;
 import com.xu.kiko.server.common.ErrorCode;
+import com.xu.kiko.server.level.LevelService;
 import com.xu.kiko.server.task.dto.TaskRequest;
 import com.xu.kiko.server.task.dto.TaskResponse;
 import org.springframework.stereotype.Service;
@@ -20,8 +21,12 @@ public class TaskService {
     // 任务仓库
     private final TaskRepository taskRepository;
 
-    public TaskService(TaskRepository taskRepository) {
+    // 等级服务，用于任务同步成功后刷新 XP
+    private final LevelService levelService;
+
+    public TaskService(TaskRepository taskRepository, LevelService levelService) {
         this.taskRepository = taskRepository;
+        this.levelService = levelService;
     }
 
     /**
@@ -33,10 +38,13 @@ public class TaskService {
      */
     @Transactional
     public List<TaskResponse> saveBatch(UUID userId, List<TaskRequest> requests) {
-        return requests.stream()
+        List<TaskResponse> responses = requests.stream()
                 .map(request -> saveOne(userId, request))
                 .map(TaskResponse::from)
                 .toList();
+        taskRepository.flush();
+        levelService.recalculate(userId);
+        return responses;
     }
 
     /**

@@ -4,6 +4,8 @@ import com.xu.kiko.server.common.BusinessException;
 import com.xu.kiko.server.common.ErrorCode;
 import com.xu.kiko.server.focus.dto.FocusSessionRequest;
 import com.xu.kiko.server.focus.dto.FocusSessionResponse;
+import com.xu.kiko.server.level.LevelService;
+import com.xu.kiko.server.pair.PairRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,8 +22,20 @@ public class FocusSessionService {
     // 专注记录仓库
     private final FocusSessionRepository focusSessionRepository;
 
-    public FocusSessionService(FocusSessionRepository focusSessionRepository) {
+    // 等级服务，用于专注记录同步成功后刷新 XP
+    private final LevelService levelService;
+
+    // 结对仓库，用于刷新当前 active 伙伴等级
+    private final PairRepository pairRepository;
+
+    public FocusSessionService(
+            FocusSessionRepository focusSessionRepository,
+            LevelService levelService,
+            PairRepository pairRepository
+    ) {
         this.focusSessionRepository = focusSessionRepository;
+        this.levelService = levelService;
+        this.pairRepository = pairRepository;
     }
 
     /**
@@ -33,10 +47,15 @@ public class FocusSessionService {
      */
     @Transactional
     public List<FocusSessionResponse> saveBatch(UUID userId, List<FocusSessionRequest> requests) {
-        return requests.stream()
+        List<FocusSessionResponse> responses = requests.stream()
                 .map(request -> saveOne(userId, request))
                 .map(FocusSessionResponse::from)
                 .toList();
+        focusSessionRepository.flush();
+        levelService.recalculate(userId);
+        pairRepository.findActiveByUserId(userId)
+                .ifPresent(pair -> levelService.recalculate(pair.partnerId(userId)));
+        return responses;
     }
 
     /**

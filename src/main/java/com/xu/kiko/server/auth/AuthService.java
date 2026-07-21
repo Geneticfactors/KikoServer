@@ -6,6 +6,7 @@ import com.xu.kiko.server.auth.dto.RefreshTokenRequest;
 import com.xu.kiko.server.auth.dto.RegisterRequest;
 import com.xu.kiko.server.common.BusinessException;
 import com.xu.kiko.server.common.ErrorCode;
+import com.xu.kiko.server.pair.InviteCodeGenerator;
 import com.xu.kiko.server.user.UserEntity;
 import com.xu.kiko.server.user.UserRepository;
 import com.xu.kiko.server.user.UserResponse;
@@ -34,16 +35,21 @@ public class AuthService {
     // Refresh token 服务
     private final RefreshTokenService refreshTokenService;
 
+    // 结对邀请码生成器
+    private final InviteCodeGenerator inviteCodeGenerator;
+
     public AuthService(
             UserRepository userRepository,
             PasswordService passwordService,
             JwtTokenProvider jwtTokenProvider,
-            RefreshTokenService refreshTokenService
+            RefreshTokenService refreshTokenService,
+            InviteCodeGenerator inviteCodeGenerator
     ) {
         this.userRepository = userRepository;
         this.passwordService = passwordService;
         this.jwtTokenProvider = jwtTokenProvider;
         this.refreshTokenService = refreshTokenService;
+        this.inviteCodeGenerator = inviteCodeGenerator;
     }
 
     /**
@@ -65,6 +71,7 @@ public class AuthService {
         user.setNickname(request.nickname().trim());
         user.setEmail(email);
         user.setPasswordHash(passwordService.hash(request.password()));
+        user.setInviteCode(generateUniqueInviteCode());
         user.setCreatedAt(now);
         user.setUpdatedAt(now);
         user.setLastLoginAt(now);
@@ -131,6 +138,16 @@ public class AuthService {
      */
     private String normalizeEmail(String email) {
         return email.trim().toLowerCase(Locale.ROOT);
+    }
+
+    private String generateUniqueInviteCode() {
+        for (int attempt = 0; attempt < 20; attempt++) {
+            String inviteCode = inviteCodeGenerator.generate();
+            if (!userRepository.existsByInviteCode(inviteCode)) {
+                return inviteCode;
+            }
+        }
+        throw new BusinessException(ErrorCode.INTERNAL_ERROR, "Unable to generate invite code");
     }
 
     private AuthResponse authResponse(UserEntity user) {

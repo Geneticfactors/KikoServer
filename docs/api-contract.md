@@ -206,6 +206,174 @@ Response data: saved focus session array.
 
 `since` is optional. Response data is an array ordered by `updatedAt` ascending.
 
+
+### Statistics Summary
+
+`GET /statistics/summary?period=week`
+
+`period` is optional and supports `today`, `week`, `month`, and `year`. The default is `week`.
+
+Response data:
+
+```json
+{
+  "period": "week",
+  "totalFocusMinutes": 320,
+  "completedFocusSessions": 12,
+  "completedTasks": 8,
+  "createdTasks": 14,
+  "taskCompletionRate": 57,
+  "streakDays": 5,
+  "dailyFocusMinutes": [
+    { "date": "2026-07-13", "minutes": 45 },
+    { "date": "2026-07-14", "minutes": 80 }
+  ]
+}
+```
+
+
+### Current User Level
+
+`GET /levels/me`
+
+If the current user has no persisted level record yet, the server recalculates and saves one before returning.
+
+Response data:
+
+```json
+{
+  "totalXp": 860,
+  "level": 5,
+  "currentLevelBaseXp": 700,
+  "nextLevelXp": 1000,
+  "progressPercent": 53
+}
+```
+
+### Recalculate Current User Level
+
+`POST /levels/me/recalculate`
+
+Forces XP and level recalculation from focus sessions and tasks, then returns the saved level summary.
+
+Response data: same as current user level.
+
+
+### Focus Ranking
+
+`GET /rankings/focus?period=week&limit=50`
+
+`period` is optional and supports `week` and `month`. The default is `week`. `limit` is optional, defaults to `50`, and is capped at `100`.
+
+Response data:
+
+```json
+{
+  "period": "week",
+  "myRank": 12,
+  "items": [
+    {
+      "rank": 1,
+      "userId": "uuid",
+      "nickname": "Kiko",
+      "level": 5,
+      "value": 620
+    }
+  ]
+}
+```
+
+### XP Ranking
+
+`GET /rankings/xp?limit=50`
+
+`limit` is optional, defaults to `50`, and is capped at `100`. The response `period` is always `all`.
+
+Response data: same as focus ranking. `value` is total XP.
+
+### Pairing
+
+`GET /pairs/me`
+
+Returns the current user's invite code, active pair if present, and pending invite counts.
+
+Response data:
+
+```json
+{
+  "inviteCode": "ABC123",
+  "pair": {
+    "id": "uuid",
+    "status": "ACTIVE",
+    "partner": {
+      "userId": "uuid",
+      "nickname": "Kiko",
+      "inviteCode": "ZX9P2Q",
+      "level": 5
+    },
+    "createdAt": "2026-07-21T08:00:00Z",
+    "endedAt": null
+  },
+  "pendingReceivedInvites": 1,
+  "pendingSentInvites": 0
+}
+```
+
+`POST /pair-invites`
+
+Request:
+
+```json
+{
+  "receiverInviteCode": "ABC123"
+}
+```
+
+Creates a pending one-to-one pair invite. Invite codes are 6 characters using `A-Z` and `0-9`. Users cannot invite themselves, and users with an active pair cannot create or accept another pair.
+
+`GET /pair-invites/me`
+
+Returns pending received and sent invites.
+
+`POST /pair-invites/{inviteId}/accept`
+
+Accepts a pending invite as the receiver and creates an active pair. Other pending invites between the same two users are cancelled.
+
+`POST /pair-invites/{inviteId}/reject`
+
+Rejects a pending invite as the receiver.
+
+`POST /pair-invites/{inviteId}/cancel`
+
+Cancels a pending invite as the sender.
+
+`DELETE /pairs/me`
+
+Ends the current active pair.
+
+`GET /pairs/me/summary`
+
+Returns pair statistics for the current active pair.
+
+Response data:
+
+```json
+{
+  "partner": {
+    "userId": "uuid",
+    "nickname": "Kiko",
+    "inviteCode": "ZX9P2Q",
+    "level": 5
+  },
+  "myTodayFocusMinutes": 45,
+  "partnerTodayFocusMinutes": 30,
+  "bothCompletedToday": true,
+  "weekPairFocusMinutes": 260,
+  "pairStreakDays": 3
+}
+```
+
+Pair focus XP bonus is recalculated from focus details: when both active pair users complete at least one non-deleted `COMPLETED` focus session on the same server-local natural day, each user's focus XP for that day is counted once more.
 ## Error Codes
 
 - `INVALID_REQUEST`
@@ -216,3 +384,4 @@ Response data: saved focus session array.
 - `INVALID_CREDENTIALS`
 - `INVALID_REFRESH_TOKEN`
 - `INTERNAL_ERROR`
+
