@@ -31,10 +31,6 @@ public class FocusSessionController {
 
     /**
      * 批量上传专注记录
-     *
-     * @param currentUser 当前登录用户
-     * @param request 批量专注记录请求
-     * @return 保存后的专注记录列表
      */
     @PostMapping("/api/v1/focus-sessions/batch")
     public ApiResponse<List<FocusSessionResponse>> saveBatch(
@@ -46,10 +42,6 @@ public class FocusSessionController {
 
     /**
      * 拉取专注记录变更
-     *
-     * @param currentUser 当前登录用户
-     * @param since 起始更新时间，为 null 时返回全部记录
-     * @return 专注记录变更列表
      */
     @GetMapping("/api/v1/focus-sessions/changes")
     public ApiResponse<List<FocusSessionResponse>> changes(

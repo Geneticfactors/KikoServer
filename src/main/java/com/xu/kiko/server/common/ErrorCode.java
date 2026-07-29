@@ -44,8 +44,6 @@ public enum ErrorCode {
 
     /**
      * 获取错误对应的 HTTP 状态码
-     *
-     * @return HTTP 状态码
      */
     public HttpStatus httpStatus() {
         return httpStatus;
@@ -53,8 +51,6 @@ public enum ErrorCode {
 
     /**
      * 获取默认错误消息
-     *
-     * @return 默认错误消息
      */
     public String defaultMessage() {
         return defaultMessage;

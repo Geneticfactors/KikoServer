@@ -32,12 +32,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     /**
      * 处理每个 HTTP 请求的 Token 解析
-     *
-     * @param request HTTP 请求
-     * @param response HTTP 响应
-     * @param filterChain 过滤器链
-     * @throws ServletException Servlet 异常
-     * @throws IOException IO 异常
      */
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)

@@ -31,10 +31,6 @@ public class TaskController {
 
     /**
      * 批量上传任务
-     *
-     * @param currentUser 当前登录用户
-     * @param request 批量任务请求
-     * @return 保存后的任务列表
      */
     @PostMapping("/api/v1/tasks/batch")
     public ApiResponse<List<TaskResponse>> saveBatch(
@@ -46,10 +42,6 @@ public class TaskController {
 
     /**
      * 拉取任务变更
-     *
-     * @param currentUser 当前登录用户
-     * @param since 起始更新时间，为 null 时返回全部任务
-     * @return 任务变更列表
      */
     @GetMapping("/api/v1/tasks/changes")
     public ApiResponse<List<TaskResponse>> changes(

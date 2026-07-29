@@ -24,11 +24,6 @@ public class SecurityConfig {
 
     /**
      * 配置安全过滤链
-     *
-     * @param http HTTP 安全配置对象
-     * @param jwtAuthenticationFilter JWT 认证过滤器
-     * @return 安全过滤链
-     * @throws Exception 配置异常
      */
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, JwtAuthenticationFilter jwtAuthenticationFilter) throws Exception {
@@ -54,8 +49,6 @@ public class SecurityConfig {
 
     /**
      * 创建密码加密器
-     *
-     * @return BCrypt 密码加密器
      */
     @Bean
     PasswordEncoder passwordEncoder() {
@@ -64,10 +57,6 @@ public class SecurityConfig {
 
     /**
      * 写出统一认证错误响应
-     *
-     * @param response HTTP 响应
-     * @param errorCode 错误码
-     * @throws java.io.IOException 写响应失败
      */
     private void writeError(HttpServletResponse response, ErrorCode errorCode) throws java.io.IOException {
         response.setStatus(errorCode.httpStatus().value());

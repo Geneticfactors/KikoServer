@@ -34,9 +34,6 @@ public class RefreshTokenService {
 
     /**
      * 为用户创建新的 refresh token
-     *
-     * @param userId 用户 ID
-     * @return 原始 refresh token，仅返回给客户端一次
      */
     public String create(UUID userId) {
         String token = randomToken();
@@ -55,9 +52,6 @@ public class RefreshTokenService {
 
     /**
      * 校验 refresh token 并返回所属用户 ID
-     *
-     * @param token 原始 refresh token
-     * @return 用户 ID
      */
     public UUID requireValidUserId(String token) {
         RefreshTokenEntity entity = refreshTokenRepository.findByTokenHash(hash(token))
@@ -72,8 +66,6 @@ public class RefreshTokenService {
 
     /**
      * 撤销 refresh token；幂等处理，未知 token 不暴露额外信息
-     *
-     * @param token 原始 refresh token
      */
     public void revoke(String token) {
         refreshTokenRepository.findByTokenHash(hash(token))

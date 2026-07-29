@@ -15,9 +15,6 @@ public class GlobalExceptionHandler {
 
     /**
      * 处理业务异常
-     *
-     * @param exception 业务异常
-     * @return 统一错误响应
      */
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<ApiResponse<Void>> handleBusinessException(BusinessException exception) {
@@ -29,9 +26,6 @@ public class GlobalExceptionHandler {
 
     /**
      * 处理请求体参数校验异常
-     *
-     * @param exception 参数校验异常
-     * @return 统一错误响应
      */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiResponse<Void>> handleMethodArgumentNotValid(MethodArgumentNotValidException exception) {
@@ -49,9 +43,6 @@ public class GlobalExceptionHandler {
 
     /**
      * 处理路径参数或查询参数校验异常
-     *
-     * @param exception 参数校验异常
-     * @return 统一错误响应
      */
     @ExceptionHandler(ConstraintViolationException.class)
     public ResponseEntity<ApiResponse<Void>> handleConstraintViolation(ConstraintViolationException exception) {
@@ -62,9 +53,6 @@ public class GlobalExceptionHandler {
 
     /**
      * 处理未预期异常
-     *
-     * @param exception 未知异常
-     * @return 统一错误响应
      */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Void>> handleException(Exception exception) {

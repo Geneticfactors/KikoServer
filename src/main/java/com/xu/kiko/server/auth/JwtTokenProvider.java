@@ -36,9 +36,6 @@ public class JwtTokenProvider {
 
     /**
      * 创建 access token
-     *
-     * @param user 用户实体
-     * @return JWT access token
      */
     public String createAccessToken(UserEntity user) {
         Instant now = Instant.now();
@@ -55,9 +52,6 @@ public class JwtTokenProvider {
 
     /**
      * 解析 access token
-     *
-     * @param token JWT access token
-     * @return 当前用户主体
      */
     public CurrentUserPrincipal parse(String token) {
         Claims claims = Jwts.parser()

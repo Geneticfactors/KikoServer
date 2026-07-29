@@ -15,8 +15,6 @@ public class HealthController {
 
     /**
      * 查询服务健康状态
-     *
-     * @return status=ok 的统一响应
      */
     @GetMapping("/api/v1/health")
     public ApiResponse<Map<String, String>> health() {

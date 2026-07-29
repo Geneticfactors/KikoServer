@@ -22,9 +22,6 @@ public class UserService {
 
     /**
      * 根据 ID 查询用户
-     *
-     * @param id 用户 ID
-     * @return 用户实体
      */
     @Transactional(readOnly = true)
     public UserEntity getById(UUID id) {

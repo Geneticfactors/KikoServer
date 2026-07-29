@@ -54,9 +54,6 @@ public class AuthService {
 
     /**
      * 注册新用户
-     *
-     * @param request 注册请求
-     * @return 认证成功响应
      */
     @Transactional
     public AuthResponse register(RegisterRequest request) {
@@ -82,9 +79,6 @@ public class AuthService {
 
     /**
      * 用户登录
-     *
-     * @param request 登录请求
-     * @return 认证成功响应
      */
     @Transactional
     public AuthResponse login(LoginRequest request) {
@@ -105,9 +99,6 @@ public class AuthService {
 
     /**
      * 使用 refresh token 换取新的 access token 和 refresh token
-     *
-     * @param request refresh token 请求
-     * @return 认证成功响应
      */
     @Transactional
     public AuthResponse refresh(RefreshTokenRequest request) {
@@ -122,8 +113,6 @@ public class AuthService {
 
     /**
      * 退出登录并撤销 refresh token
-     *
-     * @param request refresh token 请求
      */
     @Transactional
     public void logout(RefreshTokenRequest request) {
@@ -132,9 +121,6 @@ public class AuthService {
 
     /**
      * 规范化邮箱
-     *
-     * @param email 原始邮箱
-     * @return 小写且去除首尾空格后的邮箱
      */
     private String normalizeEmail(String email) {
         return email.trim().toLowerCase(Locale.ROOT);

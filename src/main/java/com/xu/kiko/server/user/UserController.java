@@ -20,8 +20,6 @@ public class UserController {
 
     /**
      * 获取当前登录用户信息
-     * @param currentUser 当前登录用户主体
-     * @return 当前用户公开信息
      */
     @GetMapping("/api/v1/users/me")
     public ApiResponse<UserResponse> me(@CurrentUser CurrentUserPrincipal currentUser) {

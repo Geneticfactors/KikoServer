@@ -11,18 +11,6 @@ import java.util.UUID;
 /**
  * 任务上传请求 DTO
  * 对应客户端批量上传任务中的单个任务
- *
- * @param id 任务 ID
- * @param title 任务标题
- * @param note 任务备注
- * @param category 任务分类
- * @param estimatedPomodoros 预计番茄钟数量
- * @param completedPomodoros 已完成番茄钟数量
- * @param completed 是否已完成
- * @param createdAt 创建时间
- * @param completedAt 完成时间
- * @param updatedAt 更新时间
- * @param deletedAt 软删除时间
  */
 public record TaskRequest(
         @NotNull UUID id,

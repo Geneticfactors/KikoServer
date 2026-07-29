@@ -40,10 +40,6 @@ public class FocusSessionService {
 
     /**
      * 批量保存专注记录
-     *
-     * @param userId 当前用户 ID
-     * @param requests 上传专注记录列表
-     * @return 保存后的专注记录列表
      */
     @Transactional
     public List<FocusSessionResponse> saveBatch(UUID userId, List<FocusSessionRequest> requests) {
@@ -60,10 +56,6 @@ public class FocusSessionService {
 
     /**
      * 拉取专注记录变更
-     *
-     * @param userId 当前用户 ID
-     * @param since 起始更新时间，为 null 时返回全部记录
-     * @return 专注记录变更列表
      */
     @Transactional(readOnly = true)
     public List<FocusSessionResponse> changes(UUID userId, Instant since) {

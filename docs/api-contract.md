@@ -1,8 +1,8 @@
-# KikoServer API Contract
+# KikoServer API 契约
 
-Base path: `/api/v1`
+基础路径：`/api/v1`
 
-All endpoints return:
+所有接口均返回：
 
 ```json
 {
@@ -11,7 +11,7 @@ All endpoints return:
 }
 ```
 
-or:
+或：
 
 ```json
 {
@@ -23,13 +23,13 @@ or:
 }
 ```
 
-## Public Endpoints
+## 公开接口
 
-### Health
+### 健康检查
 
 `GET /health`
 
-Response:
+响应：
 
 ```json
 {
@@ -40,11 +40,11 @@ Response:
 }
 ```
 
-### Register
+### 注册
 
 `POST /auth/register`
 
-Request:
+请求：
 
 ```json
 {
@@ -54,7 +54,7 @@ Request:
 }
 ```
 
-Response data:
+响应数据：
 
 ```json
 {
@@ -69,11 +69,11 @@ Response data:
 }
 ```
 
-### Login
+### 登录
 
 `POST /auth/login`
 
-Request:
+请求：
 
 ```json
 {
@@ -82,13 +82,13 @@ Request:
 }
 ```
 
-Response data: same as register.
+响应数据：同注册接口。
 
-### Refresh Token
+### 刷新令牌
 
 `POST /auth/refresh`
 
-Request:
+请求：
 
 ```json
 {
@@ -96,17 +96,17 @@ Request:
 }
 ```
 
-Response data: same as register. Refresh rotates the token: the old refresh token is revoked and a new one is returned.
+响应数据：同注册接口。刷新时会轮换令牌：旧的刷新令牌会被撤销，并返回新的刷新令牌。
 
-## Authenticated Endpoints
+## 需认证接口
 
-Send `Authorization: Bearer <accessToken>`.
+请求时发送 `Authorization: Bearer <accessToken>`。
 
-### Logout
+### 退出登录
 
 `POST /auth/logout`
 
-Request:
+请求：
 
 ```json
 {
@@ -114,7 +114,7 @@ Request:
 }
 ```
 
-Response:
+响应：
 
 ```json
 {
@@ -123,11 +123,11 @@ Response:
 }
 ```
 
-### Current User
+### 当前用户
 
 `GET /users/me`
 
-Response data:
+响应数据：
 
 ```json
 {
@@ -138,11 +138,11 @@ Response data:
 }
 ```
 
-### Upload Tasks
+### 上传任务
 
 `POST /tasks/batch`
 
-Request:
+请求：
 
 ```json
 {
@@ -164,19 +164,19 @@ Request:
 }
 ```
 
-Response data: saved task array.
+响应数据：已保存的任务数组。
 
-### Pull Task Changes
+### 拉取任务变更
 
 `GET /tasks/changes?since=2026-07-09T10:00:00Z`
 
-`since` is optional. Response data is an array ordered by `updatedAt` ascending.
+`since` 为可选参数。响应数据为数组，按 `updatedAt` 升序排列。
 
-### Upload Focus Sessions
+### 上传专注会话
 
 `POST /focus-sessions/batch`
 
-Request:
+请求：
 
 ```json
 {
@@ -198,22 +198,22 @@ Request:
 }
 ```
 
-Response data: saved focus session array.
+响应数据：已保存的专注会话数组。
 
-### Pull Focus Session Changes
+### 拉取专注会话变更
 
 `GET /focus-sessions/changes?since=2026-07-09T10:00:00Z`
 
-`since` is optional. Response data is an array ordered by `updatedAt` ascending.
+`since` 为可选参数。响应数据为数组，按 `updatedAt` 升序排列。
 
 
-### Statistics Summary
+### 统计汇总
 
 `GET /statistics/summary?period=week`
 
-`period` is optional and supports `today`, `week`, `month`, and `year`. The default is `week`.
+`period` 为可选参数，支持 `today`、`week`、`month` 和 `year`。默认值为 `week`。
 
-Response data:
+响应数据：
 
 ```json
 {
@@ -232,13 +232,13 @@ Response data:
 ```
 
 
-### Current User Level
+### 当前用户等级
 
 `GET /levels/me`
 
-If the current user has no persisted level record yet, the server recalculates and saves one before returning.
+如果当前用户尚未持久化等级记录，服务端会先重新计算并保存，再返回结果。
 
-Response data:
+响应数据：
 
 ```json
 {
@@ -250,22 +250,22 @@ Response data:
 }
 ```
 
-### Recalculate Current User Level
+### 重新计算当前用户等级
 
 `POST /levels/me/recalculate`
 
-Forces XP and level recalculation from focus sessions and tasks, then returns the saved level summary.
+强制根据专注会话和任务重新计算经验值与等级，然后返回已保存的等级汇总。
 
-Response data: same as current user level.
+响应数据：同当前用户等级接口。
 
 
-### Focus Ranking
+### 专注排行
 
 `GET /rankings/focus?period=week&limit=50`
 
-`period` is optional and supports `week` and `month`. The default is `week`. `limit` is optional, defaults to `50`, and is capped at `100`.
+`period` 为可选参数，支持 `week` 和 `month`。默认值为 `week`。`limit` 为可选参数，默认值为 `50`，最大值为 `100`。
 
-Response data:
+响应数据：
 
 ```json
 {
@@ -283,21 +283,21 @@ Response data:
 }
 ```
 
-### XP Ranking
+### 经验值排行
 
 `GET /rankings/xp?limit=50`
 
-`limit` is optional, defaults to `50`, and is capped at `100`. The response `period` is always `all`.
+`limit` 为可选参数，默认值为 `50`，最大值为 `100`。响应中的 `period` 固定为 `all`。
 
-Response data: same as focus ranking. `value` is total XP.
+响应数据：同专注排行接口。`value` 为总经验值。
 
-### Pairing
+### 结对
 
 `GET /pairs/me`
 
-Returns the current user's invite code, active pair if present, and pending invite counts.
+返回当前用户的邀请码、当前有效结对（如存在）以及待处理邀请数量。
 
-Response data:
+响应数据：
 
 ```json
 {
@@ -321,7 +321,7 @@ Response data:
 
 `POST /pair-invites`
 
-Request:
+请求：
 
 ```json
 {
@@ -329,33 +329,33 @@ Request:
 }
 ```
 
-Creates a pending one-to-one pair invite. Invite codes are 6 characters using `A-Z` and `0-9`. Users cannot invite themselves, and users with an active pair cannot create or accept another pair.
+创建一个待处理的一对一结对邀请。邀请码由 6 个字符组成，可使用 `A-Z` 和 `0-9`。用户不能邀请自己；已有有效结对的用户不能创建或接受其他结对。
 
 `GET /pair-invites/me`
 
-Returns pending received and sent invites.
+返回待处理的收到邀请和发出邀请。
 
 `POST /pair-invites/{inviteId}/accept`
 
-Accepts a pending invite as the receiver and creates an active pair. Other pending invites between the same two users are cancelled.
+作为接收方接受待处理邀请，并创建有效结对。同两个用户之间的其他待处理邀请会被取消。
 
 `POST /pair-invites/{inviteId}/reject`
 
-Rejects a pending invite as the receiver.
+作为接收方拒绝待处理邀请。
 
 `POST /pair-invites/{inviteId}/cancel`
 
-Cancels a pending invite as the sender.
+作为发送方取消待处理邀请。
 
 `DELETE /pairs/me`
 
-Ends the current active pair.
+结束当前有效结对。
 
 `GET /pairs/me/summary`
 
-Returns pair statistics for the current active pair.
+返回当前有效结对的统计信息。
 
-Response data:
+响应数据：
 
 ```json
 {
@@ -373,8 +373,9 @@ Response data:
 }
 ```
 
-Pair focus XP bonus is recalculated from focus details: when both active pair users complete at least one non-deleted `COMPLETED` focus session on the same server-local natural day, each user's focus XP for that day is counted once more.
-## Error Codes
+结对专注经验值加成会根据专注明细重新计算：当有效结对中的两个用户在同一个服务端本地自然日内，都至少完成一个未删除的 `COMPLETED` 专注会话时，双方当天的专注经验值都会额外计入一次。
+
+## 错误码
 
 - `INVALID_REQUEST`
 - `UNAUTHORIZED`
@@ -384,4 +385,3 @@ Pair focus XP bonus is recalculated from focus details: when both active pair us
 - `INVALID_CREDENTIALS`
 - `INVALID_REFRESH_TOKEN`
 - `INTERNAL_ERROR`
-

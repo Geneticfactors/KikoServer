@@ -12,8 +12,6 @@ public class KikoServerApplication {
 
     /**
      * 应用启动方法
-     *
-     * @param args 命令行参数
      */
     public static void main(String[] args) {
         SpringApplication.run(KikoServerApplication.class, args);

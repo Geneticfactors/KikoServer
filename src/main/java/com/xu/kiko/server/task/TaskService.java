@@ -31,10 +31,6 @@ public class TaskService {
 
     /**
      * 批量保存任务
-     *
-     * @param userId 当前用户 ID
-     * @param requests 上传任务列表
-     * @return 保存后的任务列表
      */
     @Transactional
     public List<TaskResponse> saveBatch(UUID userId, List<TaskRequest> requests) {
@@ -49,10 +45,6 @@ public class TaskService {
 
     /**
      * 拉取任务变更
-     *
-     * @param userId 当前用户 ID
-     * @param since 起始更新时间，为 null 时返回全部任务
-     * @return 任务变更列表
      */
     @Transactional(readOnly = true)
     public List<TaskResponse> changes(UUID userId, Instant since) {

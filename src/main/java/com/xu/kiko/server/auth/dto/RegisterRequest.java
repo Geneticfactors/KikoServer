@@ -7,10 +7,6 @@ import jakarta.validation.constraints.Size;
 /**
  * 注册请求 DTO
  * 对应 POST /api/v1/auth/register 的请求体
- *
- * @param nickname 用户昵称
- * @param email 邮箱账号
- * @param password 明文密码
  */
 public record RegisterRequest(
         @NotBlank @Size(max = 64) String nickname,

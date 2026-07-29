@@ -47,10 +47,6 @@ public class StatisticsService {
 
     /**
      * 获取当前用户指定周期的统计汇总
-     *
-     * @param userId 当前用户 ID
-     * @param rawPeriod 周期查询参数
-     * @return 统计汇总
      */
     @Transactional(readOnly = true)
     public StatisticsSummaryResponse summary(UUID userId, String rawPeriod) {

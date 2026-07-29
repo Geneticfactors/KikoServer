@@ -25,9 +25,6 @@ public class AuthController {
 
     /**
      * 注册新用户
-     *
-     * @param request 注册请求
-     * @return 用户信息、access token 和 refresh token
      */
     @PostMapping("/api/v1/auth/register")
     public ApiResponse<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
@@ -36,9 +33,6 @@ public class AuthController {
 
     /**
      * 用户登录
-     *
-     * @param request 登录请求
-     * @return 用户信息、access token 和 refresh token
      */
     @PostMapping("/api/v1/auth/login")
     public ApiResponse<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
@@ -47,9 +41,6 @@ public class AuthController {
 
     /**
      * 刷新 token
-     *
-     * @param request refresh token 请求
-     * @return 用户信息、新 access token 和新 refresh token
      */
     @PostMapping("/api/v1/auth/refresh")
     public ApiResponse<AuthResponse> refresh(@Valid @RequestBody RefreshTokenRequest request) {
@@ -58,9 +49,6 @@ public class AuthController {
 
     /**
      * 退出登录
-     *
-     * @param request refresh token 请求
-     * @return 空成功响应
      */
     @PostMapping("/api/v1/auth/logout")
     public ApiResponse<Void> logout(@Valid @RequestBody RefreshTokenRequest request) {

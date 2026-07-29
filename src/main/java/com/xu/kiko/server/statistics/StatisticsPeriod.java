@@ -25,9 +25,6 @@ public enum StatisticsPeriod {
 
     /**
      * 从查询参数解析统计周期
-     *
-     * @param rawPeriod 查询参数值
-     * @return 统计周期
      */
     public static StatisticsPeriod from(String rawPeriod) {
         String normalized = rawPeriod == null || rawPeriod.isBlank()

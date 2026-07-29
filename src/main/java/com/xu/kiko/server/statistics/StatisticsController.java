@@ -22,10 +22,6 @@ public class StatisticsController {
 
     /**
      * 获取统计汇总
-     *
-     * @param currentUser 当前登录用户
-     * @param period 统计周期，默认 week
-     * @return 统计汇总
      */
     @GetMapping("/api/v1/statistics/summary")
     public ApiResponse<StatisticsSummaryResponse> summary(
